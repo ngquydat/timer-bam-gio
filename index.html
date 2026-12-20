@@ -5,6 +5,14 @@
 <title>Bấm giờ tích tắc</title>
 <meta name="claude:search" content="Ứng dụng bấm giờ tiếng Việt cho điện thoại: đếm ngược, bấm giờ xuôi và chế độ tập luyện theo hiệp (tự bấm xong hoặc đếm ngược, thời gian hiệp và thời gian nghỉ tăng dần theo từng hiệp, tự vào hiệp mới). Có tiếng tích tắc mỗi giây, đọc to số giây (bật/tắt nhanh), tạm dừng hiệp, lưu lịch sử thành tích tập luyện, chuông nhắc, giữ màn hình sáng. Giống app timer/interval/stopwatch.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1219" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bấm giờ">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mut:#6b7280;--pri:#2f6bff;--pri-t:#fff;--ok:#16a34a;--bad:#e5484d;--ring:#e3e7f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1219;--card:#181d28;--tx:#eef1f7;--mut:#8b94a7;--pri:#5b8cff;--ring:#2a3142}}
@@ -293,6 +301,9 @@ stepper('sRest',function(){return S.rest},function(v){S.rest=v;chg()},function(v
 stepper('sRInc',function(){return S.rinc},function(v){S.rinc=v;chg()},function(v){return Math.min(300,v<60?v+5:v+15)},function(v){return Math.max(0,v<=60?v-5:v-15)},function(v){return v?'+'+ds(v):'0'});
 cfg();renderH();reset();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
 </html>
